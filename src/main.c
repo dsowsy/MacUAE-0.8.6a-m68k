@@ -50,6 +50,7 @@ struct uae_prefs currprefs;
 struct uae_prefs changed_prefs;
 
 int no_gui = 0, use_debugger = 0, use_gfxlib = 0;
+static int use_kickhle;
 
 int joystickpresent = 0;
 
@@ -402,6 +403,7 @@ static struct optiondef uaeopts[] = {
 #ifdef USE_EXECLIB
     { "g",	  "  -g           : Turn on gfx-lib replacement (EXPERIMENTAL).\n" },
 #endif
+    { "Y",	  "  -Y           : Enable experimental Macintosh Kickstart HLE.\n" },
     { "C:",	  "  -C parms     : Set CPU parameters. '0' for 68000 emulation, '1' for\n"
 		  "                 68010, '2' for 68020, '3' for 68020/68881. Additionally,\n"
 	          "                 you can specify 'c' for a slow but compatible emulation\n"
@@ -736,6 +738,7 @@ void parse_cmdline (int argc, char **argv)
      case 'w': currprefs.m68k_speed = atoi (optarg); break;
 
      case 'g': use_gfxlib = 1; break;
+     case 'Y': use_kickhle = 1; break;
      case 'G': no_gui = 1; break;
      case 'D': use_debugger = 1; break;
 
@@ -975,6 +978,7 @@ void write_log_standard (const char *fmt, ...)
 
 void reset_all_systems (void)
 {
+    kickhle_report ();
     filesys_reset ();
     filesys_start_threads ();
 }
@@ -998,6 +1002,8 @@ void do_start_program (void)
 
 void do_leave_program (void)
 {
+    kickhle_report ();
+    kickhle_shutdown ();
     graphics_leave ();
     close_joystick ();
     close_sound ();
@@ -1087,6 +1093,10 @@ void real_main (int argc, char **argv)
           //printf("after filesys_install()...\n");  // NICKL
     gfxlib_install ();
           //printf("after gfxlib_install()...\n");  // NICKL
+    if (use_kickhle && use_gfxlib)
+	write_log ("Kickstart HLE (-Y) disabled when using legacy gfx replacement (-g).\n");
+    else if (use_kickhle)
+	kickhle_install ();
     emulib_install ();
           //printf("after emulib_install()...\n");  // NICKL
     uaeexe_install ();

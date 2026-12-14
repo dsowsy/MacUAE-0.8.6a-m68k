@@ -41,6 +41,12 @@
 #include "osemu.h"
 #include "osdep/exectasks.h"
 
+#ifdef __mac__
+#include "kickhle.h"
+#include "../Mac OS/kickhle_native.inc"
+#endif
+#include "kickhle.inc"
+
 #ifdef USE_EXECLIB
 
 /* Uniq list management. Should be in a separate file. */

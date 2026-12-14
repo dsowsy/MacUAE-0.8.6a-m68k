@@ -74,6 +74,9 @@ extern void filesys_install_code (void);
 extern void filesys_store_devinfo (uae_u8 *);
 extern void hardfile_install (void);
 extern void emulib_install (void);
+extern void kickhle_install (void);
+extern void kickhle_report (void);
+extern void kickhle_shutdown (void);
 extern void expansion_init (void);
 
 #define TRAPFLAG_NO_REGSAVE 1
