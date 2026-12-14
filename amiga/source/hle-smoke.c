@@ -71,7 +71,7 @@ static void reset_buffers(UBYTE *src, UBYTE *dst)
 
     for (i = 0; i < BLOCK_BYTES; ++i) {
         src[i] = expected_src[i] = (UBYTE)((i * 197 + (i >> 2) * 55) ^ (i * 13));
-        dst[i] = expected_dst[i] = (UBYTE)((i * 37 + (i >> 1) * 9) ^ 0xa5);
+        dst[i] = expected_dst[i] = (UBYTE)((i * 37 + (i >> 1) * 9) ^ 0xad);
     }
 }
 
