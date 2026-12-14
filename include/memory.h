@@ -29,6 +29,7 @@ extern uae_u32 allocated_bogomem;
 extern uae_u32 allocated_gfxmem;
 extern uae_u32 allocated_z3fastmem;
 extern uae_u32 allocated_a3000mem;
+extern uae_u32 fastmem_start;
 
 #undef DIRECT_MEMFUNCS_SUCCESSFUL
 #include "machdep/maccess.h"
@@ -107,6 +108,8 @@ extern addrbank mem_banks[65536];
 
 extern void memory_init(void);
 extern void map_banks(addrbank *bank, int first, int count);
+extern uae_u8 *kickhle_ram_span (uaecptr addr, uae_u32 size);
+extern int kickhle_reference_rom (void);
 
 #ifndef NO_INLINE_MEMORY_ACCESS
 

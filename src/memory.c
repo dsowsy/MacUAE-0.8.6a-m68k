@@ -770,3 +770,12 @@ void map_banks (addrbank *bank, int start, int size)
 	for (bnr = start; bnr < start+size; bnr++)
 	    put_mem_bank((bnr + hioffs) << 16, bank);
 }
+
+#include "kickhle_ram.h"
+
+int kickhle_reference_rom (void)
+{
+    /* Bundled 256 KiB Kickstart 34.5 as mirrored by load_kickstart(). */
+    return !ersatzkickfile
+	&& crc32 (0L, kickmemory, kickmem_size) == 0xf0f6eaa5UL;
+}

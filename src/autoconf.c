@@ -289,9 +289,14 @@ static int trace_traps = 1;
 void REGPARAM2 call_calltrap(int func)
 {
     uae_u32 retval = 0;
-    int has_retval = (trapmode[func] & TRAPFLAG_NO_RETVAL) == 0;
-    int implicit_rts = (trapmode[func] & TRAPFLAG_DORET) != 0;
+    int has_retval, implicit_rts;
 
+    if (func < 0 || func >= max_trap) {
+	write_log ("illegal emulator trap\n");
+	return;
+    }
+    has_retval = (trapmode[func] & TRAPFLAG_NO_RETVAL) == 0;
+    implicit_rts = (trapmode[func] & TRAPFLAG_DORET) != 0;
     if (*trapstr[func] != 0 && trace_traps)
 	write_log ("TRAP: %s\n", trapstr[func]);
 
@@ -302,14 +307,11 @@ void REGPARAM2 call_calltrap(int func)
 	return;
     }
 
-    if (func < max_trap) {
-	if (trapmode[func] & TRAPFLAG_EXTRA_STACK) {
-	    execute_fn_on_extra_stack(traps[func], has_retval);
-	    return;
-	}
-	retval = (*traps[func])();
-    } else
-	write_log ("illegal emulator trap\n");
+    if (trapmode[func] & TRAPFLAG_EXTRA_STACK) {
+	execute_fn_on_extra_stack(traps[func], has_retval);
+	return;
+    }
+    retval = (*traps[func])();
 
     if (has_retval)
 	m68k_dreg(regs, 0) = retval;

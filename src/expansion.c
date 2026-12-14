@@ -302,7 +302,7 @@ static void fastmem_bput (uaecptr, uae_u32) REGPARAM;
 static int fastmem_check (uaecptr addr, uae_u32 size) REGPARAM;
 static uae_u8 *fastmem_xlate (uaecptr addr) REGPARAM;
 
-static uae_u32 fastmem_start; /* Determined by the OS */
+uae_u32 fastmem_start; /* Determined by the OS */
 static uae_u8 *fastmemory = NULL;
 
 uae_u32 REGPARAM2 fastmem_lget (uaecptr addr)
